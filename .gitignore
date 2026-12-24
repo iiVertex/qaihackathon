@@ -9,3 +9,4 @@ checklist_log/
 .claude/settings.local.json
 .vercel/
 .env*.local
+vercel_data/

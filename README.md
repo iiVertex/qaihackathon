@@ -123,6 +123,7 @@ It only checks English reviews. Reviews in other languages skip this check and a
 │   ├── pipeline.py      #   credibility, violations, severity, briefs
 │   ├── translate.py     #   one-time translations for the app and reports
 │   ├── deploy_space.sh  #   upload the app to the Space
+│   ├── deploy_vercel.sh #   deploy the app and its data to Vercel
 │   └── checks/          #   one-off model checks from development
 └── data/
     ├── businesses.json        # the 10 businesses and their search queries
@@ -176,11 +177,13 @@ This uploads only the app files, fonts and `space/README.md` (as `README.md`) to
 ### Deploying to Vercel
 
 ```bash
-vercel deploy --prod
+bash scripts/deploy_vercel.sh
 ```
 
-Vercel runs `vercel_app:app` (set in `pyproject.toml`) on its Python runtime and never sleeps. The project needs an
-`HF_TOKEN` environment variable to read the private dataset. `.vercelignore` keeps secrets, data and batch scripts out
+Vercel runs `vercel_app:app` (set in `pyproject.toml`) on its Python runtime in Mumbai (`bom1`), the allowed region
+closest to Qatar, and never sleeps. The script copies the dataset files into the deployment, so the app starts without
+downloading them: redeploy after the data changes. The project needs an `HF_TOKEN` environment variable for the model
+that reads uploaded records. `.vercelignore` keeps secrets, data and batch scripts out
 of the upload. `pyproject.toml` and `requirements.txt` list the same pinned packages: change both together.
 
 ## Links
