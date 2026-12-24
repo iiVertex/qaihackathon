@@ -1,0 +1,17 @@
+# Only the app goes to Vercel: no secrets, local data, batch scripts or tooling.
+.env
+.env.*
+.mcp.json
+.claude/
+.git/
+__pycache__/
+*.pyc
+.venv/
+data/
+output/
+scripts/
+docs/
+space/
+checklist_log/
+CLAUDE.md
+packages.txt

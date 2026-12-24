@@ -7,3 +7,5 @@ output/
 checklist_log/
 .mcp.json
 .claude/settings.local.json
+.vercel/
+.env*.local
