@@ -2,7 +2,8 @@
 
 **Ranked evidence from public reviews, for inspectors in Qatar.**
 
-[![Live demo](https://img.shields.io/badge/Live%20demo-Hugging%20Face%20Space-yellow?logo=huggingface)](https://hermesione-trial-review.hf.space/)
+[![Live demo](https://img.shields.io/badge/Live%20demo-Vercel-black?logo=vercel)](https://review-inspector.vercel.app/)
+[![Hugging Face Space](https://img.shields.io/badge/Hugging%20Face-Space-yellow?logo=huggingface)](https://hermesione-trial-review.hf.space/)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![Gradio 6.31](https://img.shields.io/badge/gradio-6.31-orange)](https://www.gradio.app/)
 
@@ -106,13 +107,15 @@ It only checks English reviews. Reviews in other languages skip this check and a
 ```text
 .
 ├── app.py               # Gradio app (the Space entry point)
+├── vercel_app.py        # Vercel entry point: mounts app.py on FastAPI
+├── pyproject.toml       # Vercel Python version and dependencies
 ├── accounts.py          # Supabase sign-in and saved inspections
 ├── i18n.py              # Every word the app shows, in English and Arabic
 ├── records.py           # Reads uploaded past inspection records
 ├── report.py            # PDF report, English or Arabic
 ├── requirements.txt     # Space Python dependencies (pinned)
 ├── packages.txt         # Space system packages
-├── fonts/               # IBM Plex Sans Arabic for PDFs (OFL)
+├── fonts/               # IBM Plex Sans Arabic for PDFs (OFL), DejaVu fallback for Vercel
 ├── space/README.md      # Hugging Face Space settings card
 ├── scripts/             # Batch jobs, run ahead of time (uv inline dependencies)
 │   ├── scrape.py        #   Outscraper → raw JSON + clean parquet
@@ -170,8 +173,19 @@ bash scripts/deploy_space.sh "Describe the change"
 
 This uploads only the app files, fonts and `space/README.md` (as `README.md`) to the Space.
 
+### Deploying to Vercel
+
+```bash
+vercel deploy --prod
+```
+
+Vercel runs `vercel_app:app` (set in `pyproject.toml`) on its Python runtime and never sleeps. The project needs an
+`HF_TOKEN` environment variable to read the private dataset. `.vercelignore` keeps secrets, data and batch scripts out
+of the upload. `pyproject.toml` and `requirements.txt` list the same pinned packages: change both together.
+
 ## Links
 
-- **Live demo:** https://hermesione-trial-review.hf.space/
+- **Live demo:** https://review-inspector.vercel.app/
+- **Space mirror:** https://hermesione-trial-review.hf.space/
 - **Space:** [Hermesione/trial-review](https://huggingface.co/spaces/Hermesione/trial-review)
 - **Source:** [github.com/iiVertex/qaihackathon](https://github.com/iiVertex/qaihackathon)
